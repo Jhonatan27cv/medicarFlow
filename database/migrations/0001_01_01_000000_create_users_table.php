@@ -21,9 +21,9 @@ return new class extends Migration
             $table->string('full_name', 100);
             $table->string('username', 50)->unique();
             $table->string('password', 255);
-            $table->foreignId('role_id')->constrained('roles')->onDelete('cascade');
+            $table->foreignId('role_id')->references('role_id')->on('roles')->onDelete('cascade');
             $table->rememberToken();
-            $table->timestamps();
+            $table->date('registration_date');
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -47,8 +47,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('roles');
         Schema::dropIfExists('users');
+        Schema::dropIfExists('roles');
         Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
     }

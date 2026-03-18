@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id('patient_id');
             $table->string('name', 100);
             $table->integer('age');
-            $table->enum('gender', ['m', 'f', 'other']);
+            $table->enum('gender', ['M', 'F', 'Other']);
             $table->string('eps', 50);
             $table->date('admission_date');
         });
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->id('record_id');
             $table->string('disease', 100);
             $table->string('allergies', 100);
-            $table->foreignId('patient_id')->constrained('patients')->onDelete('cascade');
+            $table->foreignId('patient_id')->references('patient_id')->on('patients')->onDelete('cascade');
         });
     }
 

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('specialty', 50);
             $table->string('appointment_status', 20);
             $table->date('date');
-            $table->foreignId('patient_id')->constrained('patients')->onDelete('cascade');
+            $table->foreignId('patient_id')->references('patient_id')->on('patients')->onDelete('cascade');
         });
 
         Schema::create('doctors', function (Blueprint $table) {
@@ -28,7 +28,7 @@ return new class extends Migration
 
         Schema::create('med_receipes', function (Blueprint $table) {
             $table->id('receipe_id');
-            $table->foreignId('doctor_id')->constrained('doctors')->onDelete('cascade');
+            $table->foreignId('doctor_id')->references('doctor_id')->on('doctors')->onDelete('cascade');
             $table->integer('med_amount');
             $table->date('receipe_date');
         });
@@ -40,20 +40,20 @@ return new class extends Migration
             $table->date('date');
         });
         
-        Schema::table('hosp_beds', function (Blueprint $table) {
+        Schema::create('hosp_beds', function (Blueprint $table) {
             $table->id('bed_id');
             $table->integer('floor');
             $table->string('bed_condition', 20);
         });
 
-        Schema::table('ambulances', function (Blueprint $table) {
+        Schema::create('ambulances', function (Blueprint $table) {
             $table->id('ambulance_id');
             $table->string('plate', 10);
             $table->integer('km_traveled');
             $table->string('mechanic_status', 20);
         });
 
-        Schema::table('med_equipments', function (Blueprint $table) {
+        Schema::create('med_equipments', function (Blueprint $table) {
             $table->id('equipment_id');
             $table->string('equipment_name', 100);
             $table->string('usage_status', 20);
