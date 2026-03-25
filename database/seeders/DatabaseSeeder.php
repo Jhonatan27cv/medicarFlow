@@ -18,8 +18,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         DB::table('roles')->insert([
-            ['role_id' => 1, 'role_name' => 'Administrator'],
-            ['role_id' => 2, 'role_name' => 'Operator'],
+            ['role_id' => 1, 'role_name' => 'Administrador'],
+            ['role_id' => 2, 'role_name' => 'Operativo'],
         ]);
 
         DB::table('users')->insert([

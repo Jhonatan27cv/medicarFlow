@@ -13,15 +13,20 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    protected $primaryKey = 'user_id';
+    public $timestamps = false;
+
     /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
+        'full_name',
+        'username',
         'password',
+        'role_id',
+        'registration_date',
     ];
 
     /**
@@ -42,8 +47,23 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'registration_date' => 'date',
         ];
+    }
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'role_id', 'role_id');
+    }
+
+    public function isAdmin()
+    {
+        return $this->role && $this->role->role_name === 'Administrador';
+    }
+
+    public function isOperative()
+    {
+        return $this->role && $this->role->role_name === 'Operativo';
     }
 }
