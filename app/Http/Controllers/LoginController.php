@@ -36,6 +36,7 @@ class LoginController extends Controller
         
 
             Auth::logout();
+            
             throw ValidationException::withMessages([
                 'username' => ['No tienes el rol asignado'],
             ]);
